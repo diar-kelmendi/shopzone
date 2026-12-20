@@ -1,0 +1,28 @@
+# Real mail password and AI key (copy the .example.php files instead)
+config/mail_config.php
+config/ai_config.php
+
+# Uploaded images and logs stay on the server
+uploads/*
+!uploads/.gitkeep
+!uploads/.htaccess
+logs/*
+!logs/.htaccess
+
+# Database exports and backups; only the demo setup file belongs here
+*.sql
+!setup_database.sql
+backups/
+*.bak
+
+# Log files
+*.log
+
+# Editor and system files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini

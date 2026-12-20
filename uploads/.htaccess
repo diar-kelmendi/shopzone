@@ -1,0 +1,19 @@
+Options -Indexes -ExecCGI
+
+# Only plain image files are served; everything else (including .php) is refused
+Require all denied
+<FilesMatch "(?i)^[^.]+\.(jpe?g|png|webp|gif)$">
+    Require all granted
+</FilesMatch>
+
+# Never run PHP in this folder
+<IfModule php_module>
+    php_flag engine off
+</IfModule>
+<IfModule php7_module>
+    php_flag engine off
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+</IfModule>

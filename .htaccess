@@ -1,0 +1,19 @@
+# Never serve private folders or files to visitors.
+# First: anything that starts with a dot (.git, .env, .htaccess). The one exception
+# is a token file in /.well-known/acme-challenge/, which a free HTTPS certificate
+# (Let's Encrypt) needs to read when the site is online.
+# Second: the config and logs folders.
+# Third: Windows short names (GIT~1 is another name for .git).
+RedirectMatch 403 "/\.(?!well-known/acme-challenge/[^/.]+$)"
+RedirectMatch 403 "(?i)/(config|logs)(/|$)"
+RedirectMatch 403 "~[0-9]"
+
+# Never serve database, log, Markdown, backup or example files
+<FilesMatch "(?i)\.(sql|log|md|bak|example\.php)$">
+    Require all denied
+</FilesMatch>
+
+# Errors go to logs/error.log, not to the screen
+<IfModule php_module>
+    php_flag display_errors off
+</IfModule>
